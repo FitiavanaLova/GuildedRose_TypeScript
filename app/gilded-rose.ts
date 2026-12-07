@@ -1,9 +1,4 @@
-import { AgedBrieUpdater } from './updaters/AgedBrieUpdater';
-import { BackstagePassUpdater } from './updaters/BackstagePassUpdater';
-import { ConjuredItemUpdater } from './updaters/ConjuredItemUpdater';
-import { ItemUpdater } from './updaters/ItemUpdater';
-import { NormalItemUpdater } from './updaters/NormalItemUpdater';
-import { SulfurasUpdater } from './updaters/SulfurasUpdater';
+import { ItemUpdaterRegistry } from './updaters/ItemUpdaterRegistry';
 
 export class Item {
   name: string;
@@ -20,34 +15,18 @@ export class Item {
 export class GildedRose {
   items: Array<Item>;
 
-  private updaters: ItemUpdater[];
+  private updaters: ItemUpdaterRegistry;
 
-  constructor(items = [] as Array<Item>, updaters?: ItemUpdater[]) {
+  constructor(items = [] as Array<Item>, updaters?: ItemUpdaterRegistry) {
     this.items = items;
-    this.updaters = updaters ?? [
-      new SulfurasUpdater(),
-      new AgedBrieUpdater(),
-      new BackstagePassUpdater(),
-      new ConjuredItemUpdater(),
-      new NormalItemUpdater(),
-    ];
+    this.updaters = updaters ?? ItemUpdaterRegistry.withDefaults();
   }
 
   updateQuality(): Item[] {
     for (let i = 0; i < this.items.length; i++) {
-      this.updateItem(this.items[i]);
+      this.updaters.update(this.items[i]);
     }
 
     return this.items;
-  }
-
-  private updateItem(item: Item): void {
-    for (const updater of this.updaters) {
-      if (updater.supports(item)) {
-        updater.update(item);
-
-        return;
-      }
-    }
   }
 }
