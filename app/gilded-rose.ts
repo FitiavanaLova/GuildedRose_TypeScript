@@ -1,5 +1,6 @@
 import { AgedBrieUpdater } from './updaters/AgedBrieUpdater';
 import { BackstagePassUpdater } from './updaters/BackstagePassUpdater';
+import { ConjuredItemUpdater } from './updaters/ConjuredItemUpdater';
 import { ItemUpdater } from './updaters/ItemUpdater';
 import { NormalItemUpdater } from './updaters/NormalItemUpdater';
 import { SulfurasUpdater } from './updaters/SulfurasUpdater';
@@ -27,6 +28,7 @@ export class GildedRose {
       new SulfurasUpdater(),
       new AgedBrieUpdater(),
       new BackstagePassUpdater(),
+      new ConjuredItemUpdater(),
       new NormalItemUpdater(),
     ];
   }
